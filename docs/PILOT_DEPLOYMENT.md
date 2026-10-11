@@ -39,3 +39,6 @@ YUNJI_HEALTH_URL=https://域名/api/health bash scripts/pilot-health.sh
 
 ## 未完成门槛
 CI容器构建/初始化实测、真实SMTP、证书/外网、多设备、独立备份上传与恢复、通知实际收到、主机磁盘与回退演练。配置文件存在不代表这些验收已经完成。
+
+## 定时执行模板
+提供deploy/systemd中的service/timer，默认项目路径/opt/yunji，需要按实际安装路径调整。将.env.example内容填入/etc/yunji对应文件并chmod600；复制unit到/etc/systemd/system，systemctl daemon-reload，再enable --now相应timer。备份每日服务器当地03:00并补跑错过执行；探测每5分钟，磁盘默认75%返回失败。用systemctl list-timers及journalctl检查。先手动运行验收，再启用定时器。失败记录在journal中，尚未配置OnFailure通知；同机探测不能替代外部探测。定时器仅生成本地加密备份，必须另配独立上传。模板未在Windows安装systemd，不声称线上调度或通知已验收。

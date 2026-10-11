@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-10-11T11:45:44.975Z",
+  "updatedAt": "2026-10-11T11:48:47.175Z",
   "project": "yunji-business-commercial",
   "branch": "feat/commercial-pilot",
-  "head": "715fcb03d850043de07a451611df604339d0ef9e",
-  "workingTree": "M .dockerignore\n M .gitattributes\n M .github/workflows/commercial.yml\n M COMMERCIAL_PROGRESS.md\n?? deploy/\n?? docs/PILOT_DEPLOYMENT.md\n?? scripts/pilot-backup.sh\n?? scripts/pilot-common.sh\n?? scripts/pilot-container-smoke.sh\n?? scripts/pilot-health.sh\n?? scripts/pilot-restore-test.sh",
+  "head": "a1d6ba32396a2421868efacb0667e647c55dc9d6",
+  "workingTree": "M COMMERCIAL_PROGRESS.md\n M docs/PILOT_DEPLOYMENT.md\n M scripts/pilot-health.sh\n?? deploy/systemd/",
   "browserVerification": {
     "passed": true,
     "finishedAt": "2026-10-11T11:36:34.065Z",

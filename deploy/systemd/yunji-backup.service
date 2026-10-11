@@ -1,0 +1,10 @@
+[Unit]
+Description=Yunji encrypted database backup
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/yunji
+EnvironmentFile=/etc/yunji/backup.env
+ExecStart=/bin/bash /opt/yunji/scripts/pilot-backup.sh
+UMask=0077

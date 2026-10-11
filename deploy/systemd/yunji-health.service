@@ -1,0 +1,7 @@
+[Unit]
+Description=Yunji health and disk probe
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/yunji
+EnvironmentFile=/etc/yunji/health.env
+ExecStart=/bin/bash /opt/yunji/scripts/pilot-health.sh
