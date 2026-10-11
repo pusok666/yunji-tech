@@ -48,3 +48,12 @@ jobs:
         with:
           name: commercial-test-results
           path: test-results/
+
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install encryption tool
+        run: sudo apt-get update && sudo apt-get install -y age
+      - name: Production container and encrypted restore smoke
+        run: bash scripts/pilot-container-smoke.sh

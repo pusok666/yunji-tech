@@ -9,3 +9,6 @@ test-results
 *.log
 *.pid
 LOCAL_CHECKPOINT.md
+
+deploy/.env
+deploy/runtime
