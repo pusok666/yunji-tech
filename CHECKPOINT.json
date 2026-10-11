@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-10-10T15:48:47.510Z",
+  "updatedAt": "2026-10-11T11:36:55.389Z",
   "project": "yunji-business-commercial",
   "branch": "feat/commercial-pilot",
-  "head": "f286f3d0d230882dc917471fbfca819369d0fd30",
-  "workingTree": "M COMMERCIAL_PROGRESS.md\n M README.md\n M docs/API_CONTRACT.md\n M docs/CAPACITY_PLAN.md\n M docs/OPERATIONS.md\n M docs/RELEASE_CHECKLIST.md\n M server/BACKEND_CHECKPOINT.md\n M server/app.ts\n M server/tests/hardening.test.ts",
+  "head": "481fe6ec014163c37115943e2433f87d9239d7cd",
+  "workingTree": "M COMMERCIAL_PROGRESS.md\n M src/components/BusinessFlows.tsx\n M tests/commercial.e2e.mjs\n?? docs/PILOT_PURCHASE_CHECKLIST.md",
   "browserVerification": {
     "passed": true,
-    "finishedAt": "2026-10-10T15:47:49.563Z",
+    "finishedAt": "2026-10-11T11:36:34.065Z",
     "steps": [
       {
         "name": "真实注册和空经营空间",

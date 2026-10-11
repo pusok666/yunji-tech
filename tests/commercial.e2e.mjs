@@ -73,7 +73,7 @@ try{
     };
     await page.route('**/api/orders/*/payments',intercept);
     for(const [index,amount] of ['400','600'].entries()){
-      const field=d.getByLabel('收款金额（元）',{exact:true});await field.fill(amount);await field.press('Tab');assert.equal(Number(await field.inputValue()),Number(amount));await d.locator('.ant-btn-loading').waitFor({state:'hidden'});
+      const field=d.getByLabel('收款金额（元）',{exact:true});await d.getByRole('button',{name:'填入剩余应收',exact:true}).click();assert.equal(Number(await field.inputValue()),index===0?1000:600);await field.fill(amount);await field.press('Tab');assert.equal(Number(await field.inputValue()),Number(amount));await d.locator('.ant-btn-loading').waitFor({state:'hidden'});
       const before=await snapshot();dropNext=true;await d.getByRole('button',{name:'登记收款',exact:true}).click();
       await d.getByRole('button',{name:'刷新并保留输入',exact:true}).waitFor();await d.locator('.ant-btn-loading').waitFor({state:'hidden'});
       const committed=await snapshot();assert.equal(committed.revision,before.revision+1);assert.equal(committed.data.receipts.length,index+1);
@@ -98,7 +98,7 @@ try{
     await d.getByRole('button',{name:/^关\s*闭$/}).click();
   });
   await step('关联原收款退款并保留历史流水',async()=>{
-    await page.getByRole('button',{name:'收退款',exact:true}).click();const d=await dialog();await select(d,'操作类型','登记退款');await d.getByLabel('原收款流水',{exact:true}).press('ArrowDown');await page.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({hasText:'可退'}).first().click();await page.locator('.ant-select-dropdown:visible').waitFor({state:'hidden'});await d.getByLabel('退款金额（元）',{exact:true}).fill('100');
+    await page.getByRole('button',{name:'收退款',exact:true}).click();const d=await dialog();await select(d,'操作类型','登记退款');await d.getByLabel('原收款流水',{exact:true}).press('ArrowDown');await page.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({hasText:'可退'}).first().click();await page.locator('.ant-select-dropdown:visible').waitFor({state:'hidden'});await d.getByRole('button',{name:'填入可退余额',exact:true}).click();assert.ok(Number(await d.getByLabel('退款金额（元）',{exact:true}).inputValue())>=100);await d.getByLabel('退款金额（元）',{exact:true}).fill('100');
     const done=page.waitForResponse(r=>r.url().includes('/payments')&&r.request().method()==='POST');await d.getByRole('button',{name:'登记退款',exact:true}).click();assert.equal((await done).status(),200);
     const state=await snapshot();assert.equal(state.data.orders[0].paidAmount,900);assert.equal(state.data.receipts.length,3);await d.getByRole('button',{name:/^关\s*闭$/}).click();
   });
