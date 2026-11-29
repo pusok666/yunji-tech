@@ -51,7 +51,7 @@ ECharts、Ant Design 分包超过 Vite 默认 500 kB 阈值，产生体积建议
 2. 缺少依赖时运行 `npm install` 或 `pnpm install --frozen-lockfile`。
 3. 运行 `npm run dev`；已有服务时复用上述地址。
 4. 修改后运行对应测试，再执行 `npm run build`。
-5. GitHub 目标：`https://github.com/pusok666/-.git`，分支 `main`。如提交后网络中断，检查 `git status`、`git remote -v` 后继续 `git push -u origin main`，不强制覆盖远程历史。
+5. GitHub 目标：`https://github.com/pusok666/yunji-tech.git`，分支 `main`。如提交后网络中断，检查 `git status`、`git remote -v` 后继续 `git push -u origin main`，不强制覆盖远程历史。
 
 本机详细过程保存在未纳入 Git 的 `LOCAL_CHECKPOINT.md`，截图和测试结果在未纳入 Git 的 `test-results/`。
 

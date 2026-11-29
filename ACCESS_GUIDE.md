@@ -30,11 +30,13 @@ git --version
 在准备存放项目的目录执行（Windows、macOS、Linux 均可）：
 
 ```bash
-git clone https://github.com/pusok666/-.git yunji-platform
+git clone https://github.com/pusok666/yunji-tech.git yunji-platform
 cd yunji-platform
 npm install
 npm run dev
 ```
+
+（仓库已由 `-` 改名为 `yunji-tech`，旧地址 `pusok666/-` 仍会自动跳转，但建议直接用上面的新地址。）
 
 这里显式指定目录名 `yunji-platform`，避免仓库默认名字 `-` 与终端 `cd -` 命令混淆。
 

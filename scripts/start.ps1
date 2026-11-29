@@ -1,9 +1,15 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
 $nodeCommand = Get-Command node -ErrorAction SilentlyContinue
-$nodePath = if ($nodeCommand) { $nodeCommand.Source } else { Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' }
-if (-not (Test-Path -LiteralPath $nodePath)) { throw 'Node.js 22.12+ is required. Install Node.js LTS and reopen this launcher.' }
+$candidates = @()
+if ($nodeCommand) { $candidates += $nodeCommand.Source }
+$candidates += (Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe')
+$candidates += (Join-Path $env:USERPROFILE '.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe')
+$candidates += 'D:\Microsoft VS Code\node.exe'
+$candidates += (Join-Path $env:ProgramFiles 'nodejs\node.exe')
+$nodePath = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if (-not $nodePath) { throw 'Node.js 22.12+ is required. Install Node.js LTS and reopen this launcher.' }
 $vitePath = Join-Path $projectRoot 'node_modules\vite\bin\vite.js'
 if (-not (Test-Path -LiteralPath $vitePath)) { throw 'Dependencies are missing. Run npm install in this folder first.' }
 $serverUrl = 'http://127.0.0.1:5173'
